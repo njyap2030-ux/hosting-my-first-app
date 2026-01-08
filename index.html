@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple To-Do List</title>
+</head>
+<body>
+
+  <h1>My To-Do List</h1>
+
+  <input id="task" placeholder="Enter a task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      var taskText = document.getElementById("task").value;
+
+      if (taskText === "") {
+        alert("Type a task first");
+        return;
+      }
+
+      var li = document.createElement("li");
+      li.innerText = taskText;
+
+      document.getElementById("list").appendChild(li);
+      document.getElementById("task").value = "";
+    }
+  </script>
+
+</body>
+</html>
